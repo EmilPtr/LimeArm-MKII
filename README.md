@@ -1,6 +1,6 @@
 # LimeArm MKII
 
-Open-source, 3D-printed 4-DOF pick-and-place robotic arm. This repository holds the firmware. The desktop controller is a separate project: [LimeArmDash](https://github.com/EmilPtr/LimeArmDash).
+A 3D-printed 4-DOF pick-and-place robotic arm that I designed and built. This repository holds the firmware. The desktop controller is a separate project: [LimeArmDash](https://github.com/EmilPtr/LimeArmDash).
 
 > 📷 **Photo placeholder:** hero shot of the assembled arm
 <!-- ![LimeArm MKII](docs/media/arm-hero.jpg) -->
@@ -51,18 +51,11 @@ Limit switches are active-low and use the internal pull-ups. Pin assignments are
 
 Ranges for shoulder and elbow are applied **after** backlash compensation, so the usable commanded range differs slightly (shoulder tops out at 115°).
 
-## Getting started
+## Build notes
 
-Requires [PlatformIO](https://platformio.org/). Dependencies (`Servo`, `PID`, `Encoder`) install automatically.
+PlatformIO project: `pio run -t upload` builds and flashes.
 
-```bash
-git clone https://github.com/EmilPtr/LimeArm-MKII.git
-cd LimeArm-MKII
-pio run                 # build
-pio run -t upload       # flash
-```
-
-> ⚠️ **The arm moves as soon as it powers up or resets**, including when a serial port is opened. Clear the workspace first. Homing has no timeout, so be ready to cut power if a joint does not stop at its switch.
+> ⚠️ The arm homes and moves on every power-up or reset, including when the serial port is opened. Homing has no timeout.
 
 ## How it works
 
@@ -93,18 +86,6 @@ pio run -t upload       # flash
 - **Commands** carry absolute targets for all four joints.
 - **Telemetry** reports measured base, shoulder and elbow. Wrist and claw echo the last command.
 - There is no acknowledgement. Bad frames are discarded.
-
-Python example:
-
-```python
-import struct
-
-payload = struct.pack("<hhhhB", 18000, 9000, 9000, 18000, 0)
-checksum = 0xFF
-for b in payload:
-    checksum ^= b
-frame = bytes([0xFF]) + payload + bytes([checksum])
-```
 
 ## Project layout
 
