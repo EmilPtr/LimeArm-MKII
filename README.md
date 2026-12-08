@@ -3,6 +3,7 @@
 A 3D-printed 4-DOF pick-and-place robotic arm that I designed and built. This repository holds the firmware. The desktop controller is a separate project: [LimeArmDash](https://github.com/EmilPtr/LimeArmDash).
 
 <img width="1170" height="2040" alt="image" src="https://github.com/user-attachments/assets/f15bec8f-29da-4e9d-af7a-503198658ad9" />
+Video:
 https://drive.google.com/file/d/1mLz99_BF-UfyK6yFCDBrJ8JyTSNh-YJq/view?usp=sharing
 
 ## Features
