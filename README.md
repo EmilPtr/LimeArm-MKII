@@ -20,10 +20,7 @@ Designed in Onshape. Mechanisms include a rotary turret, gear trains, a belt and
 
 The controller is an older, little-documented but highly capable ATmega2560-based expansion board. Its pinout was recovered by reverse engineering the manufacturer's code, and that mapping forms the compatibility layer that lets the board run standard Arduino libraries under PlatformIO. See the pin map below.
 
-> 📷 **Photo placeholders:** CAD render · drivetrain close-up · wiring and electronics
-<!-- ![CAD render](docs/media/cad.png) -->
-<!-- ![Drivetrain](docs/media/drivetrain.jpg) -->
-<!-- ![Electronics](docs/media/electronics.jpg) -->
+<img width="867" height="658" alt="image" src="https://github.com/user-attachments/assets/e6b54a19-e34b-4489-abab-bac202dc265c" />
 
 ### Pin map
 
